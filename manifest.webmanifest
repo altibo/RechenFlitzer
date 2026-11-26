@@ -1,0 +1,17 @@
+{
+  "name": "RechenFlitzer – Kopfrechnen üben",
+  "short_name": "RechenFlitzer",
+  "description": "Kopfrechnen für Klasse 1–4 mit Handschrift und Mini-Spielen",
+  "lang": "de",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#fdfbf3",
+  "theme_color": "#fdfbf3",
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

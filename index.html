@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>RechenFlitzer – Kopfrechnen üben</title>
+<meta name="description" content="Kopfrechnen für die Grundschule (Klasse 1–4) mit Handschrift-Eingabe und Mini-Spielen. Funktioniert offline.">
+<meta name="theme-color" content="#fdfbf3">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div id="app">
+
+  <!-- Start -->
+  <section id="scr-home" class="screen paper">
+    <header class="home-top">
+      <button class="btn-round" id="btn-settings" aria-label="Einstellungen für Eltern">⚙</button>
+      <div class="total"><svg class="ico"><use href="#i-star"/></svg><span id="total-stars">0</span></div>
+    </header>
+    <div class="title-wrap">
+      <canvas id="hero-canvas" width="150" height="170"></canvas>
+      <h1 class="title">Rechen<span>Flitzer</span></h1>
+    </div>
+    <button class="class-badge" id="btn-class"><span id="class-label">Klasse 1</span> ✎</button>
+    <div class="topics" id="topic-chips"></div>
+    <div class="polaroids" id="game-cards"></div>
+  </section>
+
+  <!-- Klassenwahl -->
+  <section id="scr-class" class="screen paper hidden">
+    <h2 class="hand">In welche Klasse gehst du?</h2>
+    <div class="polaroids four" id="class-cards"></div>
+  </section>
+
+  <!-- Einstellungen (Eltern) -->
+  <section id="scr-settings" class="screen paper hidden">
+    <header class="bar"><button class="btn-round" data-back aria-label="Zurück">←</button><h2>Für Eltern</h2></header>
+    <div class="settings">
+      <div class="set-row"><h3>Klasse</h3><div class="seg" id="set-klasse"></div></div>
+      <div class="set-row"><h3>Eingabe</h3><div class="seg" id="set-input">
+        <button data-v="hand">✍ Handschrift</button><button data-v="keys">⌨ Zahlentasten</button></div></div>
+      <div class="set-row"><h3>Ton</h3><div class="seg" id="set-sound"><button data-v="1">An</button><button data-v="0">Aus</button></div></div>
+      <div class="set-row"><h3>Musik</h3><div class="seg" id="set-music"><button data-v="1">An</button><button data-v="0">Aus</button></div></div>
+      <div class="set-row"><h3>Themen im Mix <small id="mix-class"></small></h3><div class="chips" id="set-topics"></div></div>
+      <div class="set-row"><h3>Fortschritt</h3><p id="stats" class="hand"></p><button class="btn-warn" id="btn-reset">Fortschritt löschen</button></div>
+      <p class="hint">Antwort mit Finger oder Stift in das Schreibfeld schreiben – nach einer kurzen Pause wird automatisch geprüft. Falsch gelöste Aufgaben kommen später wieder dran. Alles bleibt auf diesem Gerät gespeichert, nichts wird übertragen.</p>
+    </div>
+  </section>
+
+  <!-- Spiel -->
+  <section id="scr-play" class="screen hidden">
+    <div class="stage-wrap"><canvas id="stage"></canvas>
+      <div class="hud">
+        <button class="btn-round back" id="btn-back" aria-label="Zurück"><span>←</span><b id="place"></b></button>
+        <div class="dots" id="dots"></div>
+        <div class="score"><span class="streak" id="streak"><svg class="ico"><use href="#i-fire"/></svg><b id="mult">x1</b></span>
+          <span class="pts"><svg class="ico"><use href="#i-star"/></svg><b id="score">0</b></span></div>
+      </div>
+      <div class="eq-wrap"><div class="prompt" id="prompt"></div><div class="eq" id="eq"></div></div>
+      <div class="popups" id="popups"></div>
+    </div>
+    <div class="input-wrap">
+      <div class="pad" id="pad"><canvas id="pad-canvas"></canvas>
+        <button class="eraser" id="btn-erase" aria-label="Löschen"><svg viewBox="0 0 40 40"><path d="M8 26 L22 10 L33 20 L21 33 L13 33 Z" fill="#ff8fab" stroke="#2e2a3a" stroke-width="3" stroke-linejoin="round"/><path d="M15 19 L26 29" stroke="#2e2a3a" stroke-width="3"/></svg></button>
+        <div class="pad-hint" id="pad-hint">Schreib die Antwort hier hin ✍</div>
+      </div>
+      <div class="keys hidden" id="keys"></div>
+    </div>
+  </section>
+
+  <!-- Ergebnis -->
+  <section id="scr-results" class="screen paper hidden">
+    <div class="res-card">
+      <canvas id="res-canvas" width="220" height="190"></canvas>
+      <h2 id="res-title">Super gemacht!</h2>
+      <div class="res-stars" id="res-stars"></div>
+      <div class="res-grid">
+        <div><b id="res-correct">0/15</b><span>richtig</span></div>
+        <div><b id="res-score">0</b><span>Punkte</span></div>
+        <div><b id="res-time">0 s</b><span>Zeit</span></div>
+        <div id="res-place-box"><b id="res-place">1.</b><span>Platz</span></div>
+      </div>
+      <div class="res-miss" id="res-miss"></div>
+      <div class="res-btns"><button class="btn-big" id="btn-again">Nochmal!</button><button class="btn-big alt" id="btn-home">Anderes Spiel</button></div>
+    </div>
+  </section>
+</div>
+
+<svg width="0" height="0" style="position:absolute">
+  <symbol id="i-star" viewBox="0 0 40 40"><path d="M20 3 L25 15 L38 15.5 L28 24 L31.5 37 L20 29.5 L8.5 37 L12 24 L2 15.5 L15 15 Z" fill="#ffd23f" stroke="#2e2a3a" stroke-width="3" stroke-linejoin="round"/></symbol>
+  <symbol id="i-fire" viewBox="0 0 40 40"><path d="M20 3 C24 12 33 15 32 26 C31 34 25 38 20 38 C13 38 8 33 8 26 C8 19 13 17 14 10 C17 14 18 17 18 20 C21 16 21 9 20 3 Z" fill="#ffa94d" stroke="#2e2a3a" stroke-width="3" stroke-linejoin="round"/><path d="M20 22 C23 26 26 28 25 32 C24 35 16 35 15.5 31 C15 28 18 27 20 22 Z" fill="#ffd23f"/></symbol>
+</svg>
+
+<script src="js/doodle.js"></script>
+<script src="js/audio.js"></script>
+<script src="js/recognizer.js"></script>
+<script src="js/questions.js"></script>
+<script src="js/games.js"></script>
+<script src="js/pad.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

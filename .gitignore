@@ -1,0 +1,8 @@
+train/*.gz
+train/*.npy
+train/syn.x
+train/syn.y
+train/peek.*
+train/net.pt
+train/pip.log
+__pycache__/

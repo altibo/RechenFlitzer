@@ -1,0 +1,15 @@
+MNIST test set (10000 real handwritten digits, JS int8 inference): 99.45%
+JS inference time per digit (box CPU): 4.44 ms
+Synthetic single digits (3000): 100.00%
+  0 300 0 0 0 0 0 0 0 0 0
+  1 0 300 0 0 0 0 0 0 0 0
+  2 0 0 300 0 0 0 0 0 0 0
+  3 0 0 0 300 0 0 0 0 0 0
+  4 0 0 0 0 300 0 0 0 0 0
+  5 0 0 0 0 0 300 0 0 0 0
+  6 0 0 0 0 0 0 300 0 0 0
+  7 0 0 0 0 0 0 0 300 0 0
+  8 0 0 0 0 0 0 0 0 300 0
+  9 0 0 0 0 0 0 0 0 0 300
+Synthetic 1-4 digit numbers (1500): segmentation 99.9%, exact 99.9%, accepted(lenient) 99.9%
+Synthetic HARD single digits (2000, 1.7x more rotation/slant/wobble than training): 98.75%

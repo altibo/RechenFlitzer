@@ -1,0 +1,18 @@
+train size 100000
+ep 0 loss 0.791 test 0.9509 aug-test 0.8697 7s
+ep 1 loss 0.551 test 0.9763 aug-test 0.9329 7s
+ep 2 loss 0.546 test 0.9852 aug-test 0.9505 7s
+ep 3 loss 0.508 test 0.9900 aug-test 0.9631 6s
+ep 4 loss 0.436 test 0.9879 aug-test 0.9651 7s
+ep 5 loss 0.448 test 0.9916 aug-test 0.9717 7s
+ep 6 loss 0.415 test 0.9925 aug-test 0.9760 7s
+ep 7 loss 0.339 test 0.9911 aug-test 0.9784 7s
+ep 8 loss 0.424 test 0.9919 aug-test 0.9793 7s
+ep 9 loss 0.324 test 0.9913 aug-test 0.9812 7s
+ep 10 loss 0.340 test 0.9934 aug-test 0.9816 6s
+ep 11 loss 0.329 test 0.9946 aug-test 0.9823 7s
+ep 12 loss 0.328 test 0.9949 aug-test 0.9853 7s
+ep 13 loss 0.342 test 0.9943 aug-test 0.9843 6s
+ep 14 loss 0.327 test 0.9949 aug-test 0.9869 6s
+ep 15 loss 0.320 test 0.9945 aug-test 0.9860 6s
+exported 98442 bytes
