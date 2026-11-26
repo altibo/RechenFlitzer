@@ -143,8 +143,8 @@
   function Race(w, h) {
     this.w = w; this.h = h; this.t = 0; this.parts = new Particles();
     this.p = { z: 0, x: 0, v: 0, boost: 0, slow: 0, steer: 0 };
-    var who = [{ name: 'Blubbo', col: C.green, colD: C.greenD, kind: 'blob', pace: 1020 }, { name: 'Lila', col: C.purple, colD: C.purpleD, kind: 'blob2', pace: 1120 },
-      { name: 'Quaki', col: C.teal, colD: '#3fb0a5', kind: 'frog', pace: 1220 }];
+    var who = [{ name: 'Blubbo', col: C.green, colD: C.greenD, kind: 'blob', pace: 1100 }, { name: 'Lila', col: C.purple, colD: C.purpleD, kind: 'blob2', pace: 1250 },
+      { name: 'Quaki', col: C.teal, colD: '#3fb0a5', kind: 'frog', pace: 1400 }];
     this.ai = who.map(function (o, i) { o.z = 260 + i * 260; o.x = [-0.5, 0.5, 0][i]; o.v = 0; o.sway = Math.random() * 6; return o; });
     this.started = false; this.finishing = false; this.finishZ = Infinity; this.done = null; this.order = [];
     this.props = []; for (var i = 6; i < 4000; i += 3) this.props.push({ seg: i, side: Math.random() < 0.5 ? -1 : 1, kind: Math.floor(Math.random() * 5), off: rnd(1.25, 1.9) });
