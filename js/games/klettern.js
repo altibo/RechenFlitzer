@@ -47,7 +47,7 @@
     // Höhenanzeige
     ctx.fillStyle = D.INK; ctx.font = '600 16px Fredoka, sans-serif'; ctx.textAlign = 'right'; ctx.fillText(this.height + ' Griffe hoch', w - 12, h - 14);
     this.parts.draw(ctx);
-    if (!this.locked && !this.drag && this.qn <= 2 && this.t - this.t0 < 5) { U.hint(ctx, 'Zieh die Hand zum richtigen Griff!', w / 2, cy + 46 > h - 30 ? h - 40 : cy + 46, this.t, 15); var g0 = this.grips[0]; if (g0) U.hand(ctx, lerp(this.cx, g0.x, (this.t * 0.6) % 1), lerp(cy - 70, this.screenY(g0.wy), (this.t * 0.6) % 1), this.t); }
+    if (!this.locked && !this.drag && this.qn <= 2 && this.t - this.t0 < 5) { U.hint(ctx, 'Zieh die Hand zum richtigen Griff!', w / 2, cy + 46 > h - 30 ? h - 40 : cy + 46, this.t, 15); var g0 = this.grips[0]; if (g0) var hk = ((this.t * 0.6) % 1) * 0.65; U.hand(ctx, lerp(this.cx, g0.x, hk), lerp(cy - 70, this.screenY(g0.wy), hk), this.t); }
   };
   P.thumb = function () { this.question({ answer: 8 }, [8, 6, 9]); this.drag = { x: lerp(this.cx, this.grips[0].x, 0.7), y: lerp(this.screenY(0) - 70, this.screenY(this.grips[0].wy), 0.7) }; };
   G.register({ id: 'klettern', song: 'wolkenreise', name: 'Kletterwand', desc: 'Zieh die Hand zum richtigen Griff', input: 'choice', nChoices: 3, make: function (w, h, env) { return new Climb(w, h, env); } });
