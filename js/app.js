@@ -286,6 +286,6 @@
   }).catch(function (e) { console.warn('Modell nicht geladen', e); S.input = 'keys'; });
   var go = function () { show(S.klasse ? 'home' : 'class'); requestAnimationFrame(loop); heroLoop(); };
   if (document.fonts && document.fonts.load) Promise.all([document.fonts.load('600 20px Fredoka'), document.fonts.load('20px PatrickHand')]).then(go, go); else go();
-  if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js');
+  if ('serviceWorker' in navigator && location.protocol === 'https:') { var hadSW = !!navigator.serviceWorker.controller; navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' }).then(function (reg) { reg.update(); }); navigator.serviceWorker.addEventListener('controllerchange', function () { if (hadSW && !window.__rfReloaded) { window.__rfReloaded = true; location.reload(); } }); }
   window.RF = { get game() { return game; }, startRound: startRound, show: show, get R() { return R; }, submit: submit, phase: phase, store: function () { return store; } };
 })();
