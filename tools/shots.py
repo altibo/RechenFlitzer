@@ -98,7 +98,7 @@ def run(vp, tag, klasse, mobile=True):
         b.close(); return stats
 def auto_run():
     """Automatik: Lernweg auf der Startseite + Elternansicht nach einigen Aufgaben."""
-    global MAXQ
+    global OUT, MAXQ
     with sync_playwright() as p:
         b = p.chromium.launch(executable_path='/usr/bin/google-chrome')
         ctx = b.new_context(viewport={'width': 390, 'height': 844}, device_scale_factor=2, is_mobile=True, has_touch=True, locale='de-DE')
@@ -107,11 +107,12 @@ def auto_run():
         pg.locator('#class-cards .polaroid').nth(4).click(); pg.wait_for_timeout(600)
         pg.screenshot(path=OUT + 'A1_automatik_start.png')
         pg.add_script_tag(content=synth)
+        keep = OUT; OUT = '/tmp/auto_'
         old = MAXQ; MAXQ = 12; st = {'hw_ok': 0, 'hw_n': 0, 'actions': {}, 'worlds': {}}
         for gname in ['apfel', 'klettern']:
             play(pg, gname, 'auto', 0, st)
             pg.evaluate("RF.show('home')"); pg.wait_for_timeout(500)
-        MAXQ = old
+        MAXQ = old; OUT = keep
         pg.screenshot(path=OUT + 'A2_automatik_lernweg.png')
         pg.click('#btn-settings'); pg.wait_for_timeout(400); pg.screenshot(path=OUT + 'A3_automatik_eltern.png', full_page=True)
         prog = pg.evaluate("JSON.stringify(RF.store().auto).slice(0, 300)")

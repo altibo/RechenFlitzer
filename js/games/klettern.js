@@ -6,7 +6,7 @@
     for (var i = 0; i < 40; i++) this.deco.push({ x: Math.random(), y: i * 70 + rnd(0, 40), c: [C.pink, C.yellow, C.blue, C.green, C.purple][i % 5], r: rnd(6, 12) }); }
   var P = Climb.prototype; U.base(P);
   P.screenY = function (wy) { return this.h * 0.78 - (wy - this.camY); };
-  P.question = function (q, ch) { this.q = q; this.locked = false; this.t0 = this.t; this.qn++; var self = this, n = ch.length, reach = clamp(this.h * 0.24, 110, 190);
+  P.question = function (q, ch) { this.q = q; this.locked = false; this.t0 = this.t; this.qn++; var self = this, n = ch.length, reach = clamp(this.h * 0.3, 150, 200);
     var xs = U.shuffle([0.2, 0.5, 0.8]);
     this.grips = ch.map(function (v, i) { return { v: v, x: xs[i] * self.w, wy: self.cy + reach + rnd(-20, 20), st: 0, col: [C.orange, C.blue, C.pink][i % 3], shape: i }; }); };
   P.gripAt = function (x, y) { for (var i = 0; i < this.grips.length; i++) { var g = this.grips[i]; if (g.st === 0 && U.dist(x, y, g.x, this.screenY(g.wy)) < 56) return g; } return null; };

@@ -10,7 +10,7 @@
   P.question = function (q, ch, again) {
     this.q = q; this.ch = ch; this.locked = false; this.t0 = this.t; if (!again) this.qn++; this.again = !!again; var self = this, n = ch.length;
     var xs = []; for (var i = 0; i < n; i++) xs.push((i + 0.5) / n); U.shuffle(xs);
-    this.rocks = ch.map(function (v, i) { return { v: v, x: xs[i] * self.w, y: self.h * 0.1 + 20 - i * 35 - rnd(0, 25), vy: self.h * rnd(0.045, 0.06) * (again ? 0.8 : 1), rot: rnd(0, 6), vr: rnd(-1, 1), st: 0, seed: 1500 + i * 3, wob: rnd(0, 6) }; });
+    this.rocks = ch.map(function (v, i) { return { v: v, x: xs[i] * self.w, y: self.h * 0.16 + 20 - i * 30 - rnd(0, 25), vy: self.h * rnd(0.045, 0.06) * (again ? 0.8 : 1), rot: rnd(0, 6), vr: rnd(-1, 1), st: 0, seed: 1500 + i * 3, wob: rnd(0, 6) }; });
   };
   P.pointer = function (type, x) { if (this.locked) return; if (type === 'down') this.hold = true; if (this.hold) this.tx = clamp(x, 30, this.w - 30); if (type === 'up' && this.hold) { this.hold = false; this.fire(); } };
   P.key = function (k, down) { if (k === 'ArrowLeft') this.kd = down ? -1 : 0; if (k === 'ArrowRight') this.kd = down ? 1 : 0; if (down && k === ' ') this.fire(); };

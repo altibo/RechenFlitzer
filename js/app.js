@@ -77,7 +77,7 @@
   function renderLernweg() {
     var e = autoEng(), pr = e.progress(), cur = e.current(), el = $('lernweg'), ci = cur ? cur.idx : 0;
     var done = pr.filter(function (p) { return p.st === 'mastered' || p.st === 'retired'; }).length;
-    var from = Math.max(0, ci - 3), to = Math.min(pr.length, from + 8), h = '';
+    var from = Math.max(0, ci - 2), to = Math.min(pr.length, from + 8), h = '';
     for (var i = from; i < to; i++) { var p = pr[i], cls = p.st === 'learn' ? 'learn' : (p.st === 'mastered' || p.st === 'retired') ? 'done' : 'lock';
       h += '<div class="stone ' + cls + (i === ci ? ' cur' : '') + '"><b>' + (cls === 'done' ? '★' : cls === 'lock' ? '🔒' : (i + 1)) + '</b><span>' + p.name + '</span></div>'; }
     var first = !(store.auto && store.auto.place && !store.auto.place.on);

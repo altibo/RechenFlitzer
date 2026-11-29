@@ -27,7 +27,7 @@
     var b = this.ball;
     if (b) { b.t += dt / b.d;
       if (b.t >= 1) { this.ball = null; var hit = null;
-        this.ships.forEach(function (s) { if (s.st === 0 && Math.abs(b.x1 - s.x) < 70 * s.sc && Math.abs(b.y1 - (s.y - 25 * s.sc)) < 55 * s.sc) hit = hit && hit.row > s.row ? hit : s; });
+        this.ships.forEach(function (s) { if (s.st === 0 && Math.abs(b.x1 - s.x) < 70 * s.sc && Math.abs(b.y1 - (s.y - 25 * s.sc)) < 55 * s.sc) { var d = Math.hypot((b.x1 - s.x) / s.sc, (b.y1 - (s.y - 25 * s.sc)) / s.sc); if (!hit || d < hit.d) hit = { s: s, d: d }; } }); hit = hit && hit.s;
         if (hit && !this.locked) { this.locked = true; this.hit = hit; this.env.answer && this.env.answer(hit.v, this.t - this.t0 < 5); }
         else { this.parts.burst(b.x1, b.y1, 12, [C.blue, '#fff', '#bfe3ff'], 220); root.Sfx && root.Sfx.play('plop'); this.misses = (this.misses || 0) + 1; this.env.popup && this.env.popup('Platsch! Nochmal zielen.', 'soft'); }
       } }
