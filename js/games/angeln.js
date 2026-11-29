@@ -12,8 +12,8 @@
     var lanes = U.shuffle([0, 1, 2]);
     this.fish = ch.map(function (v, i) { var dir = Math.random() < 0.5 ? -1 : 1; return { v: v, y: wy + (self.h - wy) * (0.25 + lanes[i] * 0.25), x: rnd(0.15, 0.85) * self.w, vx: dir * rnd(35, 60), st: 0, c: COLS[i % 4], ph: rnd(0, 6) }; });
   };
-  P.pointer = function (type, x, y) { if (type === 'down' || type === 'move' && this.hold) { this.hold = true; this.tx = clamp(x, 20, this.w - 20); this.ty = clamp(y, this.water() + 20, this.h - 20); } if (type === 'up') this.hold = false; };
-  P.test = function (wrong) { if (this.locked) return null; var q = this.q, f = this.fish.filter(function (f) { return (f.v === q.answer) !== !!wrong && f.st === 0; })[0]; if (!f) return null; return { action: 'tap', x: clamp(f.x + f.vx * 0.5, 40, this.w - 40), y: f.y }; };
+  P.pointer = function (type, x, y) { if (type === 'down') this.tapT = this.t; if (type === 'down' || type === 'move' && this.hold) { this.hold = true; this.tx = clamp(x, 20, this.w - 20); this.ty = clamp(y, this.water() + 20, this.h - 20); } if (type === 'up') this.hold = false; };
+  P.test = function (wrong) { if (this.locked || this.reel || this.t - (this.tapT || -9) < 1.2) return null; var q = this.q, f = this.fish.filter(function (f) { return (f.v === q.answer) !== !!wrong && f.st === 0; })[0]; if (!f) return null; return { action: 'tap', x: clamp(f.x + f.vx * 0.5, 40, this.w - 40), y: f.y }; };
   P.correct = function () { this.reel = this.got; this.got.st = 2; this.bucket++; root.Sfx && root.Sfx.play('star'); this.ready(1300); };
   P.wrong = function () { var f = this.got, q = this.q; f.st = 3; f.vx = (f.vx > 0 ? 1 : -1) * 260; this.parts.burst(f.x, f.y, 8, ['#fff', '#bfe3ff'], 140); root.Sfx && root.Sfx.play('plop'); this.fish.forEach(function (o) { if (o.v === q.answer) o.hl = true; }); this.ready(1800); };
   P.update = function (dt) {
@@ -22,10 +22,10 @@
     this.fish.forEach(function (f) {
       if (f.st === 2) { f.x = lerp(f.x, self.hx, dt * 8); f.y = lerp(f.y, self.hy, dt * 8); return; }
       f.x += f.vx * dt; if (f.st === 0 && (f.x < 40 || f.x > self.w - 40)) f.vx = -f.vx;
-      if (f.st === 0 && !self.locked && U.dist(f.x, f.y, self.hx, self.hy) < 34 && U.dist(self.hx, self.hy, self.tx, self.ty) < 45) { self.locked = true; self.got = f; self.parts.burst(f.x, f.y, 6, ['#fff'], 80); self.env.answer && self.env.answer(f.v, self.t - self.t0 < 5); }
+      if (f.st === 0 && !self.locked && !self.reel && U.dist(f.x, f.y, self.hx, self.hy) < 34 && U.dist(self.hx, self.hy, self.tx, self.ty) < 45) { self.locked = true; self.got = f; self.parts.burst(f.x, f.y, 6, ['#fff'], 80); self.env.answer && self.env.answer(f.v, self.t - self.t0 < 5); }
     });
-    if (this.reel) { this.ty = lerp(this.ty, wy - 40, dt * 2.5); if (this.hy < wy + 5 && !this.reel.out) { this.reel.out = true; this.parts.burst(this.hx, wy, 16, [C.blue, '#fff', C.yellow], 260); root.Sfx && root.Sfx.play('pop'); } }
-    if (!this.reel || this.reel.out && this.hy < wy - 30) { if (this.reel && this.reel.out) { this.reel.st = 4; this.reel = null; this.ty = wy + 60; } }
+    if (this.reel) { this.ty = lerp(this.ty, wy - 40, dt * 2.5); if (this.hy < wy + 5 && !this.reel.out) { this.reel.out = true; this.reel.outT = this.t; this.parts.burst(this.hx, wy, 16, [C.blue, '#fff', C.yellow], 260); root.Sfx && root.Sfx.play('pop'); } }
+    if (this.reel && this.reel.out && (this.hy < wy - 30 || this.t - this.reel.outT > 0.8)) { if (this.reel && this.reel.out) { this.reel.st = 4; this.reel = null; this.ty = wy + 60; } }
   };
   function fishShape(ctx, x, y, dir, s, c, t, grey) {
     ctx.save(); ctx.translate(x, y); ctx.scale(dir * s, s);
