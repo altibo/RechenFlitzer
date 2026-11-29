@@ -1,0 +1,58 @@
+[
+ {
+  "id": "sonnenschein",
+  "title": "Sonnenschein-Sprint",
+  "bpm": 124,
+  "bars": 52,
+  "seconds": 100.645,
+  "bytes": 523630
+ },
+ {
+  "id": "wolkenreise",
+  "title": "Wolkenreise",
+  "bpm": 100,
+  "bars": 52,
+  "seconds": 124.8,
+  "bytes": 650955
+ },
+ {
+  "id": "piratenhafen",
+  "title": "Piratenhafen",
+  "bpm": 132,
+  "bars": 52,
+  "seconds": 94.545,
+  "bytes": 491177
+ },
+ {
+  "id": "weltraum",
+  "title": "Weltraum-Hüpfer",
+  "bpm": 118,
+  "bars": 52,
+  "seconds": 105.763,
+  "bytes": 544060
+ },
+ {
+  "id": "froschteich",
+  "title": "Froschteich-Funk",
+  "bpm": 108,
+  "bars": 52,
+  "seconds": 115.556,
+  "bytes": 601458
+ },
+ {
+  "id": "winterzauber",
+  "title": "Winterzauber",
+  "bpm": 96,
+  "bars": 52,
+  "seconds": 130.0,
+  "bytes": 678396
+ },
+ {
+  "id": "werkstatt",
+  "title": "Werkstatt-Groove",
+  "bpm": 116,
+  "bars": 52,
+  "seconds": 107.586,
+  "bytes": 559501
+ }
+]

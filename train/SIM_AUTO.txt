@@ -1,0 +1,47 @@
+
+Starkes Kind (Ende Kl. 2)
+  Einstufung fertig nach 27 Aufgaben, Start bei „Geteilt im 1·1“
+  nach   60 Aufgaben: aktuelle Stufe 26/36 „Geteilt im 1·1“ · gemeistert 23 · ausgeblendet 0 · lernt Kernaufgaben + Geteilt 2er/5er/10er + Geteilt im 1·1 · Quote letzte 60: 72 %
+  nach  150 Aufgaben: aktuelle Stufe 27/36 „Zahlen bis 1000“ · gemeistert 24 · ausgeblendet 1 · lernt Geteilt 2er/5er/10er + Zahlen bis 1000 · Quote letzte 60: 80 %
+  nach  300 Aufgaben: aktuelle Stufe 30/36 „Zehner-Einmaleins“ · gemeistert 24 · ausgeblendet 5 · lernt Zehner-Einmaleins · Quote letzte 60: 90 %
+  nach  600 Aufgaben: aktuelle Stufe 35/36 „Großes 1·1 rund“ · gemeistert 23 · ausgeblendet 10 · lernt Plus bis 100 über den Zehner + Großes 1·1 rund · Quote letzte 60: 77 %
+  Gesamtquote 78 % · längste Fehlerserie 5 · „zu leichte“ Aufgaben (Kind kann sie zu >97 %): 29 %
+  Mischung: place 5 %, learn 48 %, check 14 %, again 21 %, review 13 %
+
+Schwächeres Kind (Anfang Kl. 1)
+  Einstufung fertig nach 4 Aufgaben, Start bei „Plus bis 6“
+  nach   60 Aufgaben: aktuelle Stufe 2/36 „Zahlen bis 10“ · gemeistert 0 · ausgeblendet 0 · lernt Plus bis 6 + Zahlen bis 10 · Quote letzte 60: 83 %
+  nach  150 Aufgaben: aktuelle Stufe 3/36 „Plus bis 10“ · gemeistert 0 · ausgeblendet 1 · lernt Plus bis 6 + Plus bis 10 · Quote letzte 60: 77 %
+  nach  300 Aufgaben: aktuelle Stufe 5/36 „Zerlegen“ · gemeistert 0 · ausgeblendet 3 · lernt Minus bis 6 + Zerlegen · Quote letzte 60: 68 %
+  nach  600 Aufgaben: aktuelle Stufe 6/36 „Minus bis 10“ · gemeistert 2 · ausgeblendet 3 · lernt Minus bis 10 · Quote letzte 60: 83 %
+  Gesamtquote 82 % · längste Fehlerserie 3 · „zu leichte“ Aufgaben (Kind kann sie zu >97 %): 27 %
+  Mischung: place 1 %, learn 57 %, again 18 %, review 13 %, check 11 %
+
+Ungleich: Plus top, Minus schwach
+  Einstufung fertig nach 15 Aufgaben, Start bei „Verdoppeln“
+  nach   60 Aufgaben: aktuelle Stufe 11/36 „Minus bis 20 (leicht)“ · gemeistert 9 · ausgeblendet 0 · lernt Plus bis 20 (leicht) + Minus bis 20 (leicht) · Quote letzte 60: 85 %
+  nach  150 Aufgaben: aktuelle Stufe 13/36 „Minus über die 10“ · gemeistert 11 · ausgeblendet 0 · lernt Minus bis 20 (leicht) + Minus über die 10 · Quote letzte 60: 78 %
+  nach  300 Aufgaben: aktuelle Stufe 20/36 „Minus bis 100 über den Zehner“ · gemeistert 16 · ausgeblendet 3 · lernt Minus bis 100 über den Zehner · Quote letzte 60: 77 %
+  nach  600 Aufgaben: aktuelle Stufe 23/36 „Kernaufgaben“ · gemeistert 0 · ausgeblendet 20 · lernt Minus bis 10 + 5er-Reihe dazu + Kernaufgaben · Quote letzte 60: 90 %
+  Gesamtquote 78 % · längste Fehlerserie 4 · „zu leichte“ Aufgaben (Kind kann sie zu >97 %): 21 %
+  Mischung: place 3 %, learn 49 %, check 14 %, again 22 %, review 13 %
+
+Erstklässler normal
+  Einstufung fertig nach 4 Aufgaben, Start bei „Plus bis 6“
+  nach   60 Aufgaben: aktuelle Stufe 3/36 „Plus bis 10“ · gemeistert 1 · ausgeblendet 0 · lernt Zahlen bis 10 + Plus bis 10 · Quote letzte 60: 80 %
+  nach  150 Aufgaben: aktuelle Stufe 5/36 „Zerlegen“ · gemeistert 2 · ausgeblendet 1 · lernt Minus bis 6 + Zerlegen · Quote letzte 60: 78 %
+  nach  300 Aufgaben: aktuelle Stufe 7/36 „Zehnerfreunde“ · gemeistert 0 · ausgeblendet 5 · lernt Minus bis 10 + Zehnerfreunde · Quote letzte 60: 67 %
+  nach  600 Aufgaben: aktuelle Stufe 11/36 „Minus bis 20 (leicht)“ · gemeistert 1 · ausgeblendet 8 · lernt Plus bis 20 (leicht) + Minus bis 20 (leicht) · Quote letzte 60: 80 %
+  Gesamtquote 78 % · längste Fehlerserie 4 · „zu leichte“ Aufgaben (Kind kann sie zu >97 %): 30 %
+  Mischung: place 1 %, learn 53 %, again 21 %, check 12 %, review 13 %
+
+Viertklässler
+  Einstufung fertig nach 32 Aufgaben, Start bei „Zahlen bis 1 Million“
+  nach   60 Aufgaben: aktuelle Stufe 33/36 „Große runde Zahlen“ · gemeistert 31 · ausgeblendet 0 · lernt Zahlen bis 1 Million + Große runde Zahlen · Quote letzte 60: 85 %
+  nach  150 Aufgaben: aktuelle Stufe 36/36 „Mal & Geteilt halbschriftlich“ · gemeistert 35 · ausgeblendet 1 · lernt  · Quote letzte 60: 98 %
+  nach  300 Aufgaben: aktuelle Stufe 36/36 „Mal & Geteilt halbschriftlich“ · gemeistert 1 · ausgeblendet 35 · lernt  · Quote letzte 60: 97 %
+  nach  600 Aufgaben: aktuelle Stufe 36/36 „Mal & Geteilt halbschriftlich“ · gemeistert 1 · ausgeblendet 35 · lernt  · Quote letzte 60: 95 %
+  Gesamtquote 95 % · längste Fehlerserie 3 · „zu leichte“ Aufgaben (Kind kann sie zu >97 %): 74 %
+  Mischung: place 5 %, learn 75 %, again 5 %, check 5 %, review 10 %
+
+Auffällig (Quote außerhalb 65–95 %): 0

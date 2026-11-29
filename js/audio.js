@@ -1,4 +1,4 @@
-/* RechenFlitzer – Klänge & leichte Musik, komplett mit Web Audio erzeugt (keine Dateien). */
+/* RechenFlitzer – Klangeffekte (Web Audio) und Hintergrund-Lieder (music/*.m4a) mit Ducking. */
 (function (root) {
   'use strict';
   var ac = null, master = null, sfxBus = null, musBus = null, opts = { sound: true, music: true }, musicOn = false, timer = null, nextT = 0, step = 0;
@@ -7,7 +7,7 @@
       var A = root.AudioContext || root.webkitAudioContext; if (!A) return null;
       ac = new A(); master = ac.createGain(); master.gain.value = 0.8; master.connect(ac.destination);
       sfxBus = ac.createGain(); sfxBus.gain.value = 0.55; sfxBus.connect(master);
-      musBus = ac.createGain(); musBus.gain.value = 0.13; musBus.connect(master);
+      musBus = ac.createGain(); musBus.gain.value = 0.32; musBus.connect(master);
     }
     if (ac.state === 'suspended') ac.resume();
     return ac;
@@ -42,27 +42,33 @@
     finish: function (t) { [523, 659, 784, 1047, 784, 1047].forEach(function (f, i) { tone(f, t + i * 0.11, 0.25, 'triangle', 0.2); }); },
     erase: function (t) { noise(t, 0.18, 0.15, 1800, 900); }
   };
-  function play(name) { if (!opts.sound) return; var c = ctx(); if (!c || !S[name]) return; try { S[name](c.currentTime + 0.01); } catch (e) {} }
-  // --- Musik: fröhliche Pentatonik-Schleife (C-Dur), 104 BPM ---
-  var chords = [[48, 55, 64], [43, 50, 59], [45, 52, 60], [41, 48, 57]];
-  var mel = [72, 74, 76, 79, 76, 74, 72, -1, 74, 76, 79, 81, 79, 76, 74, -1, 76, 79, 81, 84, 81, 79, 76, 74, 72, 74, 76, 74, 72, -1, 69, -1];
-  function mtof(m) { return 440 * Math.pow(2, (m - 69) / 12); }
-  function sched() {
-    var spb = 60 / 104 / 2;
-    while (nextT < ac.currentTime + 0.25) {
-      var bar = Math.floor(step / 8) % 4, c = chords[bar];
-      if (step % 8 === 0) tone(mtof(c[0] - 12), nextT, spb * 7, 'triangle', 0.35, musBus);
-      if (step % 2 === 0) tone(mtof(c[(step / 2) % 3] ), nextT, spb * 1.6, 'sine', 0.12, musBus);
-      var n = mel[step % mel.length]; if (n > 0 && Math.floor(step / 32) % 2 === 0) tone(mtof(n), nextT, spb * 1.4, 'triangle', 0.18, musBus);
-      if (step % 4 === 2) { var s = ac.createBufferSource(); }
-      nextT += spb; step++;
-    }
+  function play(name) { if (!opts.sound) return; var c = ctx(); if (!c || !S[name]) return; duck(); try { S[name](c.currentTime + 0.01); } catch (e) {} }
+  // --- Musik: echte Lieder (music/*.m4a, komponiert & gerendert mit tools/music/compose.py), nahtlos geloopt ---
+  var bufs = {}, loading = {}, cur = null, curId = null, want = null, duckT = 0, MUSVOL = 0.32;
+  function load(id) {
+    if (bufs[id] || loading[id]) return loading[id] || Promise.resolve(bufs[id]);
+    loading[id] = fetch('music/' + id + '.m4a').then(function (r) { if (!r.ok) throw new Error(r.status); return r.arrayBuffer(); })
+      .then(function (ab) { return new Promise(function (res, rej) { ac.decodeAudioData(ab, res, rej); }); })
+      .then(function (b) { bufs[id] = b; delete loading[id]; return b; })
+      .catch(function (e) { delete loading[id]; console.warn('Musik', id, e); return null; });
+    return loading[id];
   }
-  function music(on) {
-    musicOn = on && opts.music;
-    var c = ctx(); if (!c) return;
-    if (musicOn && !timer) { nextT = c.currentTime + 0.1; timer = setInterval(sched, 90); }
-    if (!musicOn && timer) { clearInterval(timer); timer = null; }
+  function stopCur() { if (cur) { var c = cur; try { c.g.gain.setTargetAtTime(0, ac.currentTime, 0.25); c.s.stop(ac.currentTime + 1.2); } catch (e) {} cur = null; curId = null; } }
+  function startSong(id) {
+    load(id).then(function (b) {
+      if (!b || want !== id || !musicOn || curId === id) return;
+      stopCur(); var s = ac.createBufferSource(), g = ac.createGain(); s.buffer = b; s.loop = true;
+      g.gain.value = 0; g.gain.setTargetAtTime(1, ac.currentTime, 0.4); s.connect(g); g.connect(musBus); s.start();
+      cur = { s: s, g: g }; curId = id;
+    });
   }
-  root.Sfx = { play: play, music: music, unlock: ctx, set: function (o) { for (var k in o) opts[k] = o[k]; if (!opts.music) music(false); } };
+  function duck() { if (!musBus || !curId) return; var t = ac.currentTime; musBus.gain.cancelScheduledValues(t); musBus.gain.setTargetAtTime(MUSVOL * 0.45, t, 0.03); musBus.gain.setTargetAtTime(MUSVOL, t + 0.35, 0.25); }
+  function music(on, id) {
+    musicOn = on && opts.music; var c = ctx(); if (!c) return;
+    musBus.gain.value = MUSVOL;
+    if (musicOn) { want = id || want || 'sonnenschein'; if (curId !== want) startSong(want); }
+    else { want = null; stopCur(); }
+  }
+  function preload(id) { if (ctx()) load(id); }
+  root.Sfx = { play: play, music: music, preload: preload, current: function () { return curId; }, unlock: ctx, set: function (o) { for (var k in o) opts[k] = o[k]; if (!opts.music) music(false); } };
 })(this);

@@ -105,5 +105,5 @@
     if (this.energy > 0 && !this.rub && this.carves < 900) { U.hint(ctx, 'Reib mit dem Finger durch die Erde!', w / 2, gy + 60, this.t, 16); var tg = this.target(); U.hand(ctx, lerp(w / 2, tg.x, 0.5 + Math.sin(this.t * 2) * 0.3), lerp(gy + 30, tg.y, 0.5 + Math.sin(this.t * 2) * 0.3), this.t); }
   };
   P.thumb = function () { this.correct(); for (var i = 0; i < 12; i++) this.carveTo(this.w * (0.5 - i * 0.02), this.gy() + 10 + i * 9); };
-  G.register({ id: 'graben', name: 'Schatz-Graben', desc: 'Schreiben, dann graben & Edelsteine finden', input: 'hand', make: function (w, h, env) { return new Dig(w, h, env); } });
+  G.register({ id: 'graben', song: 'werkstatt', name: 'Schatz-Graben', desc: 'Schreiben, dann graben & Edelsteine finden', input: 'hand', make: function (w, h, env) { return new Dig(w, h, env); } });
 })(this);

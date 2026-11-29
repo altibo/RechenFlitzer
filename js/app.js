@@ -28,7 +28,7 @@
     if (name === 'home') renderHome();
     if (name === 'settings') renderSettings();
     if (name === 'class') renderClass();
-    Sfx.music(name === 'play');
+    Sfx.music(name === 'play', R && R.def && R.def.song);
   }
   document.querySelectorAll('[data-back]').forEach(function (b) { b.onclick = function () { Sfx.play('tap'); show('home'); }; });
 
@@ -39,13 +39,16 @@
     requestAnimationFrame(heroLoop);
   }
   function klasse() { return S.klasse || 1; }
+  function isAuto() { return S.klasse === 5; }
+  function autoEng() { store.auto = store.auto || {}; return new Auto.Engine(store.auto); }
   // Schuljahres-Phase: 1 Anfang (Sep–Nov), 2 Mitte (Dez–Mär), 3 Ende (Apr–Aug)
   function autoPhase() { var m = new Date().getMonth() + 1; return m >= 9 && m <= 11 ? 1 : (m === 12 || m <= 3) ? 2 : 3; }
   function phase() { return S.phase || autoPhase(); }
   function mixIds(k) { var ph = phase(), all = Q.topicsFor(k).filter(function (t) { return t.from <= ph; }).map(function (t) { return t.id; }); var m = S.mix[k]; return m && m.length ? m.filter(function (id) { return all.indexOf(id) >= 0; }) : all; }
   function renderHome() {
     var k = klasse();
-    $('class-label').textContent = 'Klasse ' + k; $('total-stars').textContent = store.total;
+    $('class-label').textContent = isAuto() ? '✨ Automatik' : 'Klasse ' + k;
+    $('topic-chips').classList.toggle('hidden', isAuto()); $('lernweg').classList.toggle('hidden', !isAuto()); if (isAuto()) renderLernweg(); $('total-stars').textContent = store.total;
     var chips = $('topic-chips'); chips.innerHTML = '';
     var sel = S.topic[k] || 'mix';
     var list = [{ id: 'mix', name: '🎲 Mix' }].concat(Q.topicsFor(k));
@@ -58,10 +61,28 @@
     G.list.forEach(function (g, i) {
       var b = document.createElement('button'); b.className = 'polaroid'; b.style.setProperty('--r', [-3, 2, -1.5, 2.5, -2, 1.5][i % 6] + 'deg');
       var best = store.best[g.id + ':' + k];
-      b.innerHTML = '<img alt="" src="' + thumb(g.id) + '"><div class="cap">' + g.name + '</div><div class="sub">' + g.desc + '</div>' + (best ? '<div class="best">' + '★'.repeat(best) + '</div>' : '');
+      b.innerHTML = '<img alt="" src="' + (thumbs[g.id] || BLANK) + '" data-g="' + g.id + '"><div class="cap">' + g.name + '</div><div class="sub">' + g.desc + '</div>' + (best ? '<div class="best">' + '★'.repeat(best) + '</div>' : '');
       b.onclick = function () { Sfx.unlock(); Sfx.play('tap'); startRound(g.id); };
       cards.appendChild(b);
     });
+    requestAnimationFrame(fillThumbs);
+  }
+  var BLANK = 'data:image/gif;base64,R0lGODlhAQABAAAAACw=';
+  // Vorschaubilder nacheinander erzeugen (eins pro Frame), damit der Start flüssig bleibt
+  function fillThumbs() {
+    var img = document.querySelector('#game-cards img[src^="data:image/gif"]'); if (!img || current !== 'home') return;
+    img.src = thumb(img.dataset.g); requestAnimationFrame(fillThumbs);
+  }
+  // Lernweg (Automatik): Trittsteine mit Sternen, aktuelle Stufe groß
+  function renderLernweg() {
+    var e = autoEng(), pr = e.progress(), cur = e.current(), el = $('lernweg'), ci = cur ? cur.idx : 0;
+    var done = pr.filter(function (p) { return p.st === 'mastered' || p.st === 'retired'; }).length;
+    var from = Math.max(0, ci - 3), to = Math.min(pr.length, from + 8), h = '';
+    for (var i = from; i < to; i++) { var p = pr[i], cls = p.st === 'learn' ? 'learn' : (p.st === 'mastered' || p.st === 'retired') ? 'done' : 'lock';
+      h += '<div class="stone ' + cls + (i === ci ? ' cur' : '') + '"><b>' + (cls === 'done' ? '★' : cls === 'lock' ? '🔒' : (i + 1)) + '</b><span>' + p.name + '</span></div>'; }
+    var first = !(store.auto && store.auto.place && !store.auto.place.on);
+    el.innerHTML = '<div class="lw-head">Dein Lernweg <small>' + done + ' von ' + pr.length + ' geschafft</small></div><div class="stones">' + h + '</div>' +
+      '<div class="lw-sub">' + (first ? (done ? 'Ich finde noch heraus, wie weit du bist – gerade teste ich: <b>' + cur.name + '</b>' : 'Am Anfang finde ich heraus, wie weit du schon bist. Leg einfach los!') : 'Jetzt übst du: <b>' + cur.name + '</b>') + '</div>';
   }
   var thumbs = {};
   function thumb(id) {
@@ -78,9 +99,10 @@
     var el = $('class-cards'); el.innerHTML = '';
     var ex = { 1: '3 + 4 = □', 2: '30 + 40 = □', 3: '7 · 8 = □', 4: '250.000 + □' };
     var sub = { 1: 'Zahlen bis 20', 2: 'Bis 100 & erste Malreihen', 3: 'Bis 1000 & ganzes 1·1', 4: 'Bis 1 Million' };
-    [1, 2, 3, 4].forEach(function (k, i) {
-      var b = document.createElement('button'); b.className = 'polaroid'; b.style.setProperty('--r', [-3, 2, 2.5, -2][i] + 'deg');
-      b.innerHTML = '<div class="thumb">' + ex[k] + '</div><div class="cap">Klasse ' + k + '</div><div class="sub">' + sub[k] + '</div>';
+    ex[5] = '✨ ? ✨'; sub[5] = 'Erkennt selbst, wie weit du bist';
+    [1, 2, 3, 4, 5].forEach(function (k, i) {
+      var b = document.createElement('button'); b.className = 'polaroid' + (k === 5 ? ' auto' : ''); b.style.setProperty('--r', [-3, 2, 2.5, -2, 1][i] + 'deg');
+      b.innerHTML = '<div class="thumb">' + ex[k] + '</div><div class="cap">' + (k === 5 ? 'Automatik' : 'Klasse ' + k) + '</div><div class="sub">' + sub[k] + '</div>';
       b.onclick = function () { Sfx.play('tap'); S.klasse = k; save(); show('home'); };
       el.appendChild(b);
     });
@@ -94,7 +116,7 @@
   }
   function renderSettings() {
     var k = klasse(), el = $('set-klasse'); el.innerHTML = '';
-    [1, 2, 3, 4].forEach(function (n) { var b = document.createElement('button'); b.dataset.v = n; b.textContent = 'Klasse ' + n; el.appendChild(b); });
+    [1, 2, 3, 4, 5].forEach(function (n) { var b = document.createElement('button'); b.dataset.v = n; b.textContent = n === 5 ? '✨ Automatik' : 'Klasse ' + n; el.appendChild(b); });
     seg('set-klasse', k, function (v) { S.klasse = +v; });
     seg('set-input', S.input, function (v) { S.input = v; });
     seg('set-phase', S.phase || 0, function (v) { S.phase = +v; Object.keys(store.engine).forEach(function (kk) { store.engine[kk].levels = {}; store.engine[kk].hist = {}; }); });
@@ -110,7 +132,17 @@
     });
     var es = store.engine[k] || {}, nf = Object.keys(es.facts || {}).length, lv = es.levels || {};
     var lvTxt = Q.topicsFor(k).map(function (t) { return t.name + ': Stufe ' + (lv[t.id] || Math.max(1, Math.min(3, phase() - t.from + 1))); }).join(' · ');
+    $('auto-view').classList.toggle('hidden', !isAuto()); $('mix-row').classList.toggle('hidden', isAuto());
+    if (isAuto()) renderAutoView();
     $('stats').textContent = store.rounds + ' Runden gespielt, ' + store.solved + ' Aufgaben richtig, ' + store.total + ' Sterne. Zum Wiederholen vorgemerkt (Klasse ' + k + '): ' + nf + '. ' + lvTxt;
+  }
+  function renderAutoView() {
+    var pr = autoEng().progress(), lab = { learn: '🟡 übt gerade', mastered: '🟢 kann es', retired: '⚪ sicher – nur noch selten', locked: '🔒 kommt noch' };
+    var rows = pr.map(function (p, i) { return '<tr class="' + p.st + '"><td>' + (i + 1) + '</td><td>' + p.name + '<small> · Kl. ' + p.band + '</small></td><td>' + lab[p.st] + '</td><td>' + (p.n ? Math.round(p.acc * 100) + ' %' : '–') + '</td><td>' + p.n + '</td></tr>'; });
+    $('auto-view').innerHTML = '<p class="hint">Automatik: Ein Lernweg mit ' + pr.length + ' Stufen nach Lehrplan. Zuerst eine kurze Einstufung (springt bei schnellen richtigen Antworten weiter), dann wird jede Stufe geübt, bis ca. 90 % der letzten 15 Aufgaben stimmen und meist zügig gelöst werden. Neue Stufen werden nach und nach dazugemischt, Fehler kommen wieder dran, sichere Stufen werden ausgeblendet und nur noch selten kontrolliert. Ziel: etwa 80–85 % richtig.</p>' +
+      '<table class="auto-tab"><tr><th>#</th><th>Stufe</th><th>Stand</th><th>richtig (letzte 15)</th><th>Aufgaben</th></tr>' + rows.join('') + '</table>' +
+      '<button class="btn-warn" id="btn-auto-reset">Automatik neu einstufen</button>';
+    $('btn-auto-reset').onclick = function () { if (!confirm('Automatik-Fortschritt löschen und neu einstufen?')) return; store.auto = {}; save(); renderSettings(); };
   }
   $('btn-reset').onclick = function () {
     if (!confirm('Wirklich den ganzen Fortschritt löschen?')) return;
@@ -137,7 +169,7 @@
     var ids = sel === 'mix' ? mixIds(k) : [sel];
     store.engine[k] = store.engine[k] || {};
     var def = G.get(gid);
-    R = { gid: gid, def: def, choice: def.input === 'choice', k: k, eng: new Q.Engine(store.engine[k], k, ids, phase()), n: 0, results: [], score: 0, streak: 0, t0: performance.now(), q: null, busy: false, missed: [], wait: null };
+    R = { gid: gid, def: def, choice: def.input === 'choice', k: k, eng: isAuto() ? autoEng() : new Q.Engine(store.engine[k], k, ids, phase()), n: 0, results: [], score: 0, streak: 0, t0: performance.now(), q: null, busy: false, missed: [], wait: null };
     var hand = S.input !== 'keys';
     $('pad').classList.toggle('hidden', !hand); $('keys').classList.toggle('hidden', hand);
     $('input-wrap').classList.toggle('hidden', R.choice); $('scr-play').classList.toggle('choice', R.choice);
@@ -192,7 +224,8 @@
     else ok = res.typed ? res.text === String(q.answer) : Recognizer.matches(res, q.answer);
     R.lastRec = res.text;
     var ms = performance.now() - R.qt; R.busy = true; pad.enabled = keys.enabled = false;
-    R.eng.record(q, ok, ms); R.n++; R.results.push(ok);
+    var evs = R.eng.record(q, ok, ms) || []; R.n++; R.results.push(ok);
+    evs.forEach(function (ev, i) { var t = { neu: '✨ Neu: ' + ev.skill.name, gemeistert: '🏅 Geschafft: ' + ev.skill.name, start: 'Los geht\'s: ' + ev.skill.name }[ev.type]; if (t) setTimeout(function () { popup(t, 'fire'); }, 900 + i * 500); });
     if (ok) {
       R.streak++; var m = mult(), pts = 10 * m, fast = res.choice != null ? res.fast : ms < Math.max(3500, String(q.answer).length * 1800);
       renderEq(q, Q.fmt(q.answer), 'ok'); $('eq').classList.remove('bump'); void $('eq').offsetWidth; $('eq').classList.add('bump');

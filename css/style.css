@@ -133,3 +133,19 @@ h2 { text-align: center; font-size: 30px; margin: 14px 0; }
 .eq-wrap, .hud .dots { pointer-events: none; }
 #scr-play.choice .eq { font-size: 1.15em; }
 .set-row small { font-weight: 500; opacity: .7; }
+
+/* v3: Automatik / Lernweg, 20 Welten */
+.polaroids.four .polaroid.auto .thumb { background: #e9ddff; }
+.lernweg { max-width: 760px; margin: 0 auto 14px; background: #fff; border: 3px solid var(--ink); border-radius: 18px; padding: 10px 12px; box-shadow: 0 4px 0 var(--ink); }
+.lw-head { font-size: 22px; text-align: center; } .lw-head small { font-size: 15px; opacity: .7; margin-left: 6px; }
+.stones { display: flex; gap: 8px; overflow-x: auto; padding: 10px 4px 6px; scroll-snap-type: x mandatory; }
+.stone { flex: none; width: 86px; scroll-snap-align: center; text-align: center; font-size: 13px; line-height: 1.15; }
+.stone b { display: flex; align-items: center; justify-content: center; width: 52px; height: 52px; margin: 0 auto 4px; border-radius: 50%; border: 3px solid var(--ink); background: #eee; font-size: 22px; }
+.stone.done b { background: var(--yellow); } .stone.learn b { background: var(--green); } .stone.lock { opacity: .55; }
+.stone.cur b { width: 62px; height: 62px; background: var(--orange); box-shadow: 0 0 0 4px #fff, 0 0 0 7px var(--orange); }
+.lw-sub { text-align: center; font-family: PatrickHand, Fredoka, sans-serif; font-size: 19px; }
+.auto-tab { width: 100%; border-collapse: collapse; font-size: 14px; font-weight: 500; margin: 8px 0; }
+.auto-tab th, .auto-tab td { border-bottom: 1px solid #ddd; padding: 5px 4px; text-align: left; } .auto-tab small { opacity: .6; }
+.auto-tab tr.locked { opacity: .5; } .auto-tab tr.learn { background: #fff6c2; }
+#game-cards .polaroid { width: min(210px, 44vw); }
+#game-cards .polaroid .cap { font-size: 19px; } #game-cards .polaroid .sub { font-size: 13px; }

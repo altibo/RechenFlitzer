@@ -79,5 +79,5 @@
     if (!this.locked && (this.qn <= 2 || this.again) && this.t - this.t0 < 4) { U.hint(ctx, 'Tippe die Blase mit der richtigen Zahl!', w / 2, h * 0.14, this.t, 16); }
   };
   P.thumb = function () { this.question({ answer: 15 }, [12, 15, 18, 14]); this.t += 2; };
-  G.register({ id: 'blasen', name: 'Blasen-Pop', desc: 'Tippe die richtige Zahlenblase!', input: 'choice', nChoices: 4, make: function (w, h, env) { return new Bub(w, h, env); } });
+  G.register({ id: 'blasen', song: 'froschteich', name: 'Blasen-Pop', desc: 'Tippe die richtige Zahlenblase!', input: 'choice', nChoices: 4, make: function (w, h, env) { return new Bub(w, h, env); } });
 })(this);

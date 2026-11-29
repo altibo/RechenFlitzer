@@ -112,5 +112,5 @@
     this.parts.draw(ctx);
   };
   P.thumb = function () { this.correct(); this.drag = { x0: 200, y0: 200, x: 120, y: 260 }; };
-  G.register({ id: 'schleuder', name: 'Lineal-Schleuder', desc: 'Schreiben, dann zielen & schnipsen', input: 'hand', make: function (w, h, env) { return new Flick(w, h, env); } });
+  G.register({ id: 'schleuder', song: 'werkstatt', name: 'Lineal-Schleuder', desc: 'Schreiben, dann zielen & schnipsen', input: 'hand', make: function (w, h, env) { return new Flick(w, h, env); } });
 })(this);

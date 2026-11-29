@@ -111,5 +111,5 @@
     if (r && !r.passed && r.y > h * 0.62 && (this.qn <= 2 || r.again)) { U.hint(ctx, r.again ? 'Nochmal! Lenk in einen Ring.' : 'Lenk mit dem Finger zum richtigen Ring!', w / 2, h * 0.5, this.t, 16); U.hand(ctx, w / 2 + Math.sin(this.t * 1.6) * 60, h * 0.5 + 56, this.t); }
   };
   P.thumb = function () { this.question({ answer: 8 }, [6, 8, 9]); this.row.y = this.heroY() + 120; this.hx = this.tx = this.w * 0.45; };
-  G.register({ id: 'gleiter', name: 'Fallschirm-Gleiter', desc: 'Lenk durch den richtigen Ring!', input: 'choice', nChoices: 3, make: function (w, h, env) { return new Glide(w, h, env); } });
+  G.register({ id: 'gleiter', song: 'wolkenreise', name: 'Fallschirm-Gleiter', desc: 'Lenk durch den richtigen Ring!', input: 'choice', nChoices: 3, make: function (w, h, env) { return new Glide(w, h, env); } });
 })(this);

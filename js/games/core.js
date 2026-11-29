@@ -48,6 +48,24 @@
     D.shape(ctx, [[-8, 0], [-8, -26], [-2, -30], [4, -26], [4, -12], [14, -10], [18, 4], [10, 18], [-6, 18], [-12, 8]], '#ffe0c2', { seed: 901, lw: 2.5 });
     ctx.restore();
   };
+  // Zahlenschild (Holz/Karton) – für viele Welten
+  U.sign = function (ctx, val, x, y, w, h, fill, seed, size) {
+    D.rect(ctx, x - w / 2, y - h / 2, w, h, fill || '#fff', { seed: seed || 700, lw: 2.5 });
+    U.numText(ctx, val, x, y + 1, w - 10, size || Math.round(h * 0.62));
+  };
+  U.dist = function (ax, ay, bx, by) { return Math.hypot(ax - bx, ay - by); };
+  U.shuffle = function (a) { for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), t = a[i]; a[i] = a[j]; a[j] = t; } return a; };
+  // Standard-Methoden für Welten (überschreibbar)
+  U.base = function (P, finT) {
+    if (!P.resize) P.resize = function (w, h) { this.w = w; this.h = h; };
+    if (!P.placement) P.placement = function () { return 0; };
+    if (!P.key) P.key = function () {};
+    if (!P.pointer) P.pointer = function () {};
+    if (!P.finish) P.finish = function (cb) { this.finishing = true; this.finCb = cb; this.finT = 0; if (this.onFinish) this.onFinish(); };
+    P.tickFinish = function (dt) { if (this.finishing) { this.finT += dt; if (this.finT > (finT || 1.6) && this.finCb) { var cb = this.finCb; this.finCb = null; cb(); } } };
+    P.later = function (ms, fn) { var self = this; setTimeout(function () { fn.call(self); }, ms); };
+    P.ready = function (ms) { var e = this.env; setTimeout(function () { e.ready && e.ready(); }, ms || 0); };
+  };
   var LIST = [];
   root.Games = {
     U: U, list: LIST,

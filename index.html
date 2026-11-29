@@ -26,6 +26,7 @@
     </div>
     <button class="class-badge" id="btn-class"><span id="class-label">Klasse 1</span> ✎</button>
     <div class="topics" id="topic-chips"></div>
+    <div class="lernweg hidden" id="lernweg"></div>
     <div class="polaroids" id="game-cards"></div>
   </section>
 
@@ -46,7 +47,8 @@
         <button data-v="0">Automatisch</button><button data-v="1">Anfang</button><button data-v="2">Mitte</button><button data-v="3">Ende</button></div></div>
       <div class="set-row"><h3>Ton</h3><div class="seg" id="set-sound"><button data-v="1">An</button><button data-v="0">Aus</button></div></div>
       <div class="set-row"><h3>Musik</h3><div class="seg" id="set-music"><button data-v="1">An</button><button data-v="0">Aus</button></div></div>
-      <div class="set-row"><h3>Themen im Mix <small id="mix-class"></small></h3><div class="chips" id="set-topics"></div></div>
+      <div class="set-row" id="mix-row"><h3>Themen im Mix <small id="mix-class"></small></h3><div class="chips" id="set-topics"></div></div>
+      <div class="set-row"><div id="auto-view" class="hidden"></div></div>
       <div class="set-row"><h3>Fortschritt</h3><p id="stats" class="hand"></p><button class="btn-warn" id="btn-reset">Fortschritt löschen</button></div>
       <p class="hint">In den Schreib-Welten (Dach-Sprint, Lineal-Schleuder, Schatz-Graben) wird die Antwort mit Finger oder Stift geschrieben und nach einer kurzen Pause automatisch geprüft. In den Finger-Welten (Rennen, Gleiter, Blasen) wählt das Kind die richtige Zahl durch Wischen, Lenken oder Tippen. „Schuljahr“ legt fest, mit welchen Themen und Stufen der Mix startet (automatisch nach Datum); danach passt sich die Schwierigkeit pro Thema selbst an. Falsch gelöste Aufgaben kommen später wieder dran. Alles bleibt auf diesem Gerät gespeichert, nichts wird übertragen.</p>
     </div>
@@ -100,6 +102,7 @@
 <script src="js/audio.js"></script>
 <script src="js/recognizer.js"></script>
 <script src="js/questions.js"></script>
+<script src="js/auto.js"></script>
 <script src="js/games/core.js"></script>
 <script src="js/games/dach.js"></script>
 <script src="js/games/rennen.js"></script>
@@ -107,6 +110,20 @@
 <script src="js/games/gleiter.js"></script>
 <script src="js/games/blasen.js"></script>
 <script src="js/games/graben.js"></script>
+<script src="js/games/apfel.js"></script>
+<script src="js/games/monster.js"></script>
+<script src="js/games/bruecke.js"></script>
+<script src="js/games/piraten.js"></script>
+<script src="js/games/sterne.js"></script>
+<script src="js/games/angeln.js"></script>
+<script src="js/games/bowling.js"></script>
+<script src="js/games/asteroiden.js"></script>
+<script src="js/games/dino.js"></script>
+<script src="js/games/ski.js"></script>
+<script src="js/games/zug.js"></script>
+<script src="js/games/rakete.js"></script>
+<script src="js/games/schneeball.js"></script>
+<script src="js/games/klettern.js"></script>
 <script src="js/pad.js"></script>
 <script src="js/app.js"></script>
 </body>

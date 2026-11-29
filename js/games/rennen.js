@@ -187,5 +187,5 @@
     ctx.restore();
   }
 
-  G.register({ id: 'rennen', name: 'Bleistift-Rennen', desc: 'Wische in die richtige Spur!', input: 'choice', nChoices: 3, make: function (w, h, env) { return new Race(w, h, env); } });
+  G.register({ id: 'rennen', song: 'sonnenschein', name: 'Bleistift-Rennen', desc: 'Wische in die richtige Spur!', input: 'choice', nChoices: 3, make: function (w, h, env) { return new Race(w, h, env); } });
 })(this);

@@ -131,5 +131,5 @@
   };
 
   Rooftop.prototype.thumb = function () { this.correct(true); for (var i = 0; i < 70; i++) this.update(1 / 60); };
-  G.register({ id: 'dach', name: 'Dach-Sprint', desc: 'Schreiben & im richtigen Moment tippen', input: 'hand', make: function (w, h, env) { return new Rooftop(w, h, env); } });
+  G.register({ id: 'dach', song: 'sonnenschein', name: 'Dach-Sprint', desc: 'Schreiben & im richtigen Moment tippen', input: 'hand', make: function (w, h, env) { return new Rooftop(w, h, env); } });
 })(this);
