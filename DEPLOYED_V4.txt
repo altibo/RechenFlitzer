@@ -1,1 +1,2 @@
 RechenFlitzer v3 live: commit a4294864b725a98e781300fa58987d00aef1083b (a429486), SW rf-v4, 2026-11-29 17:18 Europe/Berlin – https://altibo.github.io/RechenFlitzer/ (20 Welten, keine Skriptfehler im Live-Smoke-Test)
+Follow-up fixes live: b3de1dc (Angeln), 7d26d68 (Tests+Fixes), 0a613f2 (Kletterwand-Hinweis), alle mit SW rf-v4 / network-first
