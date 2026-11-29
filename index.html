@@ -42,11 +42,13 @@
       <div class="set-row"><h3>Klasse</h3><div class="seg" id="set-klasse"></div></div>
       <div class="set-row"><h3>Eingabe</h3><div class="seg" id="set-input">
         <button data-v="hand">✍ Handschrift</button><button data-v="keys">⌨ Zahlentasten</button></div></div>
+      <div class="set-row"><h3>Schuljahr <small id="phase-auto"></small></h3><div class="seg" id="set-phase">
+        <button data-v="0">Automatisch</button><button data-v="1">Anfang</button><button data-v="2">Mitte</button><button data-v="3">Ende</button></div></div>
       <div class="set-row"><h3>Ton</h3><div class="seg" id="set-sound"><button data-v="1">An</button><button data-v="0">Aus</button></div></div>
       <div class="set-row"><h3>Musik</h3><div class="seg" id="set-music"><button data-v="1">An</button><button data-v="0">Aus</button></div></div>
       <div class="set-row"><h3>Themen im Mix <small id="mix-class"></small></h3><div class="chips" id="set-topics"></div></div>
       <div class="set-row"><h3>Fortschritt</h3><p id="stats" class="hand"></p><button class="btn-warn" id="btn-reset">Fortschritt löschen</button></div>
-      <p class="hint">Antwort mit Finger oder Stift in das Schreibfeld schreiben – nach einer kurzen Pause wird automatisch geprüft. Falsch gelöste Aufgaben kommen später wieder dran. Alles bleibt auf diesem Gerät gespeichert, nichts wird übertragen.</p>
+      <p class="hint">In den Schreib-Welten (Dach-Sprint, Lineal-Schleuder, Schatz-Graben) wird die Antwort mit Finger oder Stift geschrieben und nach einer kurzen Pause automatisch geprüft. In den Finger-Welten (Rennen, Gleiter, Blasen) wählt das Kind die richtige Zahl durch Wischen, Lenken oder Tippen. „Schuljahr“ legt fest, mit welchen Themen und Stufen der Mix startet (automatisch nach Datum); danach passt sich die Schwierigkeit pro Thema selbst an. Falsch gelöste Aufgaben kommen später wieder dran. Alles bleibt auf diesem Gerät gespeichert, nichts wird übertragen.</p>
     </div>
   </section>
 
@@ -62,7 +64,7 @@
       <div class="eq-wrap"><div class="prompt" id="prompt"></div><div class="eq" id="eq"></div></div>
       <div class="popups" id="popups"></div>
     </div>
-    <div class="input-wrap">
+    <div class="input-wrap" id="input-wrap">
       <div class="pad" id="pad"><canvas id="pad-canvas"></canvas>
         <button class="eraser" id="btn-erase" aria-label="Löschen"><svg viewBox="0 0 40 40"><path d="M8 26 L22 10 L33 20 L21 33 L13 33 Z" fill="#ff8fab" stroke="#2e2a3a" stroke-width="3" stroke-linejoin="round"/><path d="M15 19 L26 29" stroke="#2e2a3a" stroke-width="3"/></svg></button>
         <div class="pad-hint" id="pad-hint">Schreib die Antwort hier hin ✍</div>
@@ -98,7 +100,13 @@
 <script src="js/audio.js"></script>
 <script src="js/recognizer.js"></script>
 <script src="js/questions.js"></script>
-<script src="js/games.js"></script>
+<script src="js/games/core.js"></script>
+<script src="js/games/dach.js"></script>
+<script src="js/games/rennen.js"></script>
+<script src="js/games/schleuder.js"></script>
+<script src="js/games/gleiter.js"></script>
+<script src="js/games/blasen.js"></script>
+<script src="js/games/graben.js"></script>
 <script src="js/pad.js"></script>
 <script src="js/app.js"></script>
 </body>

@@ -11,6 +11,7 @@
     var d = null; try { d = JSON.parse(localStorage.getItem(KEY)); } catch (e) {}
     d = d || {};
     d.settings = d.settings || { klasse: 0, input: 'hand', sound: true, music: true, mix: {}, topic: {} };
+    if (d.settings.phase == null) d.settings.phase = 0; // 0 = automatisch nach Datum
     d.engine = d.engine || {}; d.best = d.best || {}; d.total = d.total || 0; d.rounds = d.rounds || 0; d.solved = d.solved || 0;
     return d;
   }
@@ -38,7 +39,10 @@
     requestAnimationFrame(heroLoop);
   }
   function klasse() { return S.klasse || 1; }
-  function mixIds(k) { var all = Q.topicsFor(k).map(function (t) { return t.id; }); var m = S.mix[k]; return m && m.length ? m.filter(function (id) { return all.indexOf(id) >= 0; }) : all; }
+  // Schuljahres-Phase: 1 Anfang (Sep–Nov), 2 Mitte (Dez–Mär), 3 Ende (Apr–Aug)
+  function autoPhase() { var m = new Date().getMonth() + 1; return m >= 9 && m <= 11 ? 1 : (m === 12 || m <= 3) ? 2 : 3; }
+  function phase() { return S.phase || autoPhase(); }
+  function mixIds(k) { var ph = phase(), all = Q.topicsFor(k).filter(function (t) { return t.from <= ph; }).map(function (t) { return t.id; }); var m = S.mix[k]; return m && m.length ? m.filter(function (id) { return all.indexOf(id) >= 0; }) : all; }
   function renderHome() {
     var k = klasse();
     $('class-label').textContent = 'Klasse ' + k; $('total-stars').textContent = store.total;
@@ -52,7 +56,7 @@
     });
     var cards = $('game-cards'); cards.innerHTML = '';
     G.list.forEach(function (g, i) {
-      var b = document.createElement('button'); b.className = 'polaroid'; b.style.setProperty('--r', [-3, 2, -1.5][i] + 'deg');
+      var b = document.createElement('button'); b.className = 'polaroid'; b.style.setProperty('--r', [-3, 2, -1.5, 2.5, -2, 1.5][i % 6] + 'deg');
       var best = store.best[g.id + ':' + k];
       b.innerHTML = '<img alt="" src="' + thumb(g.id) + '"><div class="cap">' + g.name + '</div><div class="sub">' + g.desc + '</div>' + (best ? '<div class="best">' + '★'.repeat(best) + '</div>' : '');
       b.onclick = function () { Sfx.unlock(); Sfx.play('tap'); startRound(g.id); };
@@ -63,11 +67,8 @@
   function thumb(id) {
     if (thumbs[id]) return thumbs[id];
     var c = document.createElement('canvas'); c.width = 480; c.height = 330; var x = c.getContext('2d');
-    var g = G.get(id).make(480, 330); g.question({}); g.thumb = true;
-    if (id === 'rennen') { g.p.z = 600; g.ai[0].z = 1400; g.ai[1].z = 2300; g.ai[2].z = 900; g.ai[2].x = 0.55; g.ai[0].x = -0.5; g.p.boost = 1; }
-    if (id === 'dach') { g.correct(true); for (var i = 0; i < 70; i++) g.update(1 / 60); }
-    if (id === 'schleuder') { g.correct(false); for (var j = 0; j < 30; j++) g.update(1 / 60); }
-    g.draw(x); thumbs[id] = c.toDataURL('image/png'); return thumbs[id];
+    var noop = function () {}, g = G.get(id).make(480, 330, { answer: noop, ready: noop, popup: noop, bonus: noop, roundLen: ROUND });
+    try { g.thumb(); for (var i = 0; i < 40; i++) g.update(1 / 60); g.draw(x); } catch (e) { console.warn('thumb', id, e); } thumbs[id] = c.toDataURL('image/png'); return thumbs[id];
   }
   $('btn-class').onclick = function () { Sfx.unlock(); Sfx.play('tap'); show('class'); };
   $('btn-settings').onclick = function () { Sfx.unlock(); Sfx.play('tap'); show('settings'); };
@@ -75,8 +76,8 @@
   // ---------- Klassenwahl ----------
   function renderClass() {
     var el = $('class-cards'); el.innerHTML = '';
-    var ex = { 1: '3 + 4 = □', 2: '7 · 8 = □', 3: '30 · 4 = □', 4: '250.000 + □' };
-    var sub = { 1: 'Zahlen bis 20', 2: 'Bis 100 & 1·1', 3: 'Bis 1000', 4: 'Bis 1 Million' };
+    var ex = { 1: '3 + 4 = □', 2: '30 + 40 = □', 3: '7 · 8 = □', 4: '250.000 + □' };
+    var sub = { 1: 'Zahlen bis 20', 2: 'Bis 100 & erste Malreihen', 3: 'Bis 1000 & ganzes 1·1', 4: 'Bis 1 Million' };
     [1, 2, 3, 4].forEach(function (k, i) {
       var b = document.createElement('button'); b.className = 'polaroid'; b.style.setProperty('--r', [-3, 2, 2.5, -2][i] + 'deg');
       b.innerHTML = '<div class="thumb">' + ex[k] + '</div><div class="cap">Klasse ' + k + '</div><div class="sub">' + sub[k] + '</div>';
@@ -96,6 +97,8 @@
     [1, 2, 3, 4].forEach(function (n) { var b = document.createElement('button'); b.dataset.v = n; b.textContent = 'Klasse ' + n; el.appendChild(b); });
     seg('set-klasse', k, function (v) { S.klasse = +v; });
     seg('set-input', S.input, function (v) { S.input = v; });
+    seg('set-phase', S.phase || 0, function (v) { S.phase = +v; Object.keys(store.engine).forEach(function (kk) { store.engine[kk].levels = {}; store.engine[kk].hist = {}; }); });
+    $('phase-auto').textContent = S.phase ? '' : '(jetzt: ' + Q.PHASES[autoPhase()] + ')';
     seg('set-sound', S.sound ? 1 : 0, function (v) { S.sound = v === '1'; Sfx.set({ sound: S.sound }); });
     seg('set-music', S.music ? 1 : 0, function (v) { S.music = v === '1'; Sfx.set({ music: S.music }); });
     $('mix-class').textContent = '(Klasse ' + k + ')';
@@ -106,7 +109,7 @@
       tl.appendChild(b);
     });
     var es = store.engine[k] || {}, nf = Object.keys(es.facts || {}).length, lv = es.levels || {};
-    var lvTxt = Q.topicsFor(k).map(function (t) { return t.name + ': Stufe ' + (lv[t.id] || 1); }).join(' · ');
+    var lvTxt = Q.topicsFor(k).map(function (t) { return t.name + ': Stufe ' + (lv[t.id] || Math.max(1, Math.min(3, phase() - t.from + 1))); }).join(' · ');
     $('stats').textContent = store.rounds + ' Runden gespielt, ' + store.solved + ' Aufgaben richtig, ' + store.total + ' Sterne. Zum Wiederholen vorgemerkt (Klasse ' + k + '): ' + nf + '. ' + lvTxt;
   }
   $('btn-reset').onclick = function () {
@@ -133,11 +136,21 @@
     var k = klasse(), sel = S.topic[k] || 'mix';
     var ids = sel === 'mix' ? mixIds(k) : [sel];
     store.engine[k] = store.engine[k] || {};
-    R = { gid: gid, k: k, eng: new Q.Engine(store.engine[k], k, ids), n: 0, results: [], score: 0, streak: 0, t0: performance.now(), q: null, busy: false, missed: [] };
+    var def = G.get(gid);
+    R = { gid: gid, def: def, choice: def.input === 'choice', k: k, eng: new Q.Engine(store.engine[k], k, ids, phase()), n: 0, results: [], score: 0, streak: 0, t0: performance.now(), q: null, busy: false, missed: [], wait: null };
     var hand = S.input !== 'keys';
     $('pad').classList.toggle('hidden', !hand); $('keys').classList.toggle('hidden', hand);
+    $('input-wrap').classList.toggle('hidden', R.choice); $('scr-play').classList.toggle('choice', R.choice);
     show('play');
-    var r = cv.getBoundingClientRect(); game = G.get(gid).make(r.width, r.height); resize();
+    var r = cv.getBoundingClientRect(), RR = R;
+    var env = {
+      roundLen: ROUND,
+      answer: function (v, fast) { if (R === RR) submit({ choice: v, fast: !!fast }); },
+      ready: function () { if (R === RR && R.wait) R.wait.ready = true; },
+      popup: function (t, c) { if (R === RR) popup(t, c); },
+      bonus: function (pts, t) { if (R !== RR) return; R.score += pts; popup(t, ''); updateHud(); }
+    };
+    game = def.make(r.width, r.height, env); resize();
     renderDots(); updateHud(); nextQuestion();
   }
   function renderDots() {
@@ -162,9 +175,10 @@
   function nextQuestion() {
     if (R.n >= ROUND) return endRound();
     R.q = R.eng.next(); R.qt = performance.now(); R.busy = false;
-    renderEq(R.q); pad.clear(); keys.clear();
-    var len = String(R.q.answer).length; pad.expectLen = len; keys.expectLen = len; pad.enabled = keys.enabled = true;
-    game.question(R.q); renderDots();
+    renderEq(R.q, R.choice ? '?' : null); pad.clear(); keys.clear();
+    var len = String(R.q.answer).length; pad.expectLen = len; keys.expectLen = len; pad.enabled = keys.enabled = !R.choice;
+    R.choices = R.choice ? Q.choices(R.q, R.def.nChoices || 3) : null;
+    game.question(R.q, R.choices); renderDots();
   }
   function preview(text) { if (!R || R.busy || !R.q) return; var s = document.querySelector('#eq .slot'); if (s) s.innerHTML = text ? text : '&nbsp;'; }
   function popup(text, cls) {
@@ -173,12 +187,15 @@
   }
   function submit(res) {
     if (!R || R.busy) return;
-    R.lastRec = res.text; var q = R.q, ok = res.typed ? res.text === String(q.answer) : Recognizer.matches(res, q.answer);
+    var q = R.q, ok;
+    if (res.choice != null) { res.text = Q.fmt(res.choice); ok = res.choice === q.answer; }
+    else ok = res.typed ? res.text === String(q.answer) : Recognizer.matches(res, q.answer);
+    R.lastRec = res.text;
     var ms = performance.now() - R.qt; R.busy = true; pad.enabled = keys.enabled = false;
     R.eng.record(q, ok, ms); R.n++; R.results.push(ok);
     if (ok) {
-      R.streak++; var m = mult(), pts = 10 * m, fast = ms < Math.max(3500, String(q.answer).length * 1800);
-      renderEq(q, String(q.answer), 'ok'); $('eq').classList.remove('bump'); void $('eq').offsetWidth; $('eq').classList.add('bump');
+      R.streak++; var m = mult(), pts = 10 * m, fast = res.choice != null ? res.fast : ms < Math.max(3500, String(q.answer).length * 1800);
+      renderEq(q, Q.fmt(q.answer), 'ok'); $('eq').classList.remove('bump'); void $('eq').offsetWidth; $('eq').classList.add('bump');
       Sfx.play('correct');
       var bonus = [];
       if (fast) { pts += 5; bonus.push(['Blitzschnell! +5', '']); }
@@ -189,17 +206,23 @@
       bonus.forEach(function (b, i) { setTimeout(function () { popup(b[0], b[1]); }, i * 380); });
       R.score += pts; store.solved++;
       game.correct(fast);
-      setTimeout(nextQuestion, 650);
+      waitNext(500);
     } else {
       R.streak = 0;
       var wrote = (res.text || '').replace(/^$/, '?');
-      renderEq(q, '<s>' + wrote + '</s>' + q.answer, 'no');
+      renderEq(q, '<s>' + wrote + '</s>' + Q.fmt(q.answer), 'no');
       R.missed.push(q);
       Sfx.play('wrong'); popup(['Fast! Weiter so.', 'Hoppla – das schaffst du!', 'Nicht schlimm!'][Math.floor(Math.random() * 3)], 'soft');
       game.wrong();
-      setTimeout(nextQuestion, 2100);
+      waitNext(1800);
     }
     updateHud(); renderDots();
+  }
+  // nächste Aufgabe, sobald das Spiel bereit ist (Animation fertig) – frühestens nach minMs, spätestens nach 12 s
+  function waitNext(minMs) { R.wait = { at: performance.now() + minMs, max: performance.now() + 12000, ready: false }; }
+  function pollWait() {
+    if (!R || !R.wait) return; var now = performance.now();
+    if ((R.wait.ready && now >= R.wait.at) || now >= R.wait.max) { R.wait = null; nextQuestion(); }
   }
   function endRound() {
     R.busy = true; pad.enabled = keys.enabled = false;
@@ -226,16 +249,31 @@
   $('btn-home').onclick = function () { Sfx.play('tap'); show('home'); };
   $('btn-back').onclick = function () { Sfx.play('tap'); R = null; game = null; show('home'); };
 
+  // Finger/Maus im Spielfeld an das Spiel weitergeben (Lenken, Ziehen, Tippen, Reiben)
+  var wrap = document.querySelector('.stage-wrap');
+  function gp(type, e) {
+    if (!game || !game.pointer || current !== 'play') return;
+    if (type === 'down' && e.target.closest('button')) return;
+    var r = cv.getBoundingClientRect(); game.pointer(type, e.clientX - r.left, e.clientY - r.top);
+  }
+  wrap.addEventListener('pointerdown', function (e) { if (e.target.closest('button')) return; try { wrap.setPointerCapture(e.pointerId); } catch (x) {} Sfx.unlock(); gp('down', e); e.preventDefault(); });
+  wrap.addEventListener('pointermove', function (e) { gp('move', e); });
+  wrap.addEventListener('pointerup', function (e) { gp('up', e); });
+  wrap.addEventListener('pointercancel', function (e) { gp('up', e); });
+
   // Tastatur (Desktop): Ziffern, Enter, Backspace
   window.addEventListener('keydown', function (e) {
     if (current !== 'play' || !R) return;
+    if (/^Arrow|^ $/.test(e.key)) { if (game && game.key) game.key(e.key, true); e.preventDefault(); return; }
+    if (R.choice) return;
     if (/^[0-9]$/.test(e.key)) keys.press(e.key); else if (e.key === 'Backspace') keys.press('del'); else if (e.key === 'Enter') keys.press('ok');
   });
+  window.addEventListener('keyup', function (e) { if (current === 'play' && game && game.key && /^Arrow|^ $/.test(e.key)) game.key(e.key, false); });
 
   function loop(t) {
     var dt = Math.min(0.05, (t - last) / 1000 || 0); last = t;
     if (current === 'play' && game) {
-      game.update(dt);
+      game.update(dt); pollWait();
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0); game.draw(ctx);
       if (game.placement && R) { var p = game.placement(); var el = $('place'); var txt = p ? p + '.' : ''; if (el.textContent !== txt) el.textContent = txt; }
     }
@@ -249,5 +287,5 @@
   var go = function () { show(S.klasse ? 'home' : 'class'); requestAnimationFrame(loop); heroLoop(); };
   if (document.fonts && document.fonts.load) Promise.all([document.fonts.load('600 20px Fredoka'), document.fonts.load('20px PatrickHand')]).then(go, go); else go();
   if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js');
-  window.RF = { get game() { return game; }, startRound: startRound, show: show, get R() { return R; }, submit: submit, store: function () { return store; } };
+  window.RF = { get game() { return game; }, startRound: startRound, show: show, get R() { return R; }, submit: submit, phase: phase, store: function () { return store; } };
 })();

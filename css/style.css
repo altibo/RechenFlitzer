@@ -31,7 +31,7 @@ button { font: inherit; color: inherit; cursor: pointer; touch-action: manipulat
 .chip.on { background: var(--green); }
 .chip.mix.on { background: var(--orange); }
 .polaroids { display: flex; flex-wrap: wrap; justify-content: center; gap: 22px 26px; padding: 10px 0 30px; max-width: 1000px; margin: 0 auto; }
-.polaroid { position: relative; background: #fff; border: 2px solid #d9d4c7; padding: 8px 8px 6px; width: min(290px, 43vw); box-shadow: 2px 6px 14px rgba(46,42,58,.18); text-align: center; transform: rotate(var(--r, -2deg)); }
+.polaroid { position: relative; background: #fff; border: 2px solid #d9d4c7; padding: 8px 8px 6px; width: min(260px, 43vw); box-shadow: 2px 6px 14px rgba(46,42,58,.18); text-align: center; transform: rotate(var(--r, -2deg)); }
 .polaroid::before { content: ''; position: absolute; top: -14px; left: 50%; width: 96px; height: 28px; margin-left: -48px; background: rgba(255, 233, 160, .8); border: 1px solid rgba(200,170,90,.5); transform: rotate(calc(var(--r, -2deg) * -2)); }
 .polaroid img, .polaroid .thumb { width: 100%; aspect-ratio: 16/11; display: block; border: 2px solid var(--ink); background: #eef6ff; object-fit: cover; }
 .polaroid .cap { font-size: clamp(17px, 4.6vw, 24px); margin-top: 6px; }
@@ -127,3 +127,9 @@ h2 { text-align: center; font-size: 30px; margin: 14px 0; }
 .res-miss li { background: #eef6ff; border: 2px solid var(--ink); border-radius: 10px; padding: 2px 10px; font-size: 19px; }
 .res-btns { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; margin-top: 12px; }
 @media (prefers-reduced-motion: reduce) { .pop, .eq.bump { animation-duration: .01s; } }
+
+/* v2: Finger-Welten */
+.stage-wrap { touch-action: none; }
+.eq-wrap, .hud .dots { pointer-events: none; }
+#scr-play.choice .eq { font-size: 1.15em; }
+.set-row small { font-weight: 500; opacity: .7; }
